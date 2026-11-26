@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auto Safe — Prevenção contra álcool e direção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#projeto">Auto<span>Safe</span></a>
+    <nav class="nav-links" aria-label="Seções do site">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#perguntas">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article id="projeto" class="pagina" aria-label="Projeto">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Prevenção de acidentes com Arduino</p>
+      <!-- ===== TEXTO EDITÁVEL: Título principal ===== -->
+      <h1>Se bebeu, o carro nem sai do lugar.</h1>
+      <!-- ===== TEXTO EDITÁVEL: Parágrafo de abertura ===== -->
+      <p>O Auto Safe é um bafômetro integrado ao carro: identifica a presença de álcool no ar expirado pelo motorista e, se o nível estiver acima do limite definido, impede que o veículo saia, ajudando a evitar acidentes causados por álcool e direção.</p>
+      <div class="actions">
+        <a class="btn-ghost" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <div class="hero-graphic">
+        <svg width="100%" height="180" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 120c0-10 8-18 18-18h20l16-30c4-8 12-13 21-13h130c9 0 17 5 21 13l16 30h20c10 0 18 8 18 18v20H40v-20z" stroke="#c9455f" stroke-width="2"/>
+          <circle cx="110" cy="140" r="16" stroke="#7a1428" stroke-width="2"/>
+          <circle cx="290" cy="140" r="16" stroke="#7a1428" stroke-width="2"/>
+          <circle cx="200" cy="60" r="6" fill="#c9455f"/>
+          <path d="M200 60v-24" stroke="#7a1428" stroke-width="2"/>
+          <circle cx="200" cy="30" r="4" fill="#7a1428" opacity=".6"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <!-- ===== TEXTO EDITÁVEL: Título da seção "Como funciona" ===== -->
+      <h2 class="section-title">Três etapas, um só objetivo: ninguém dirigir alcoolizado</h2>
+      <p class="section-sub">Instalado no painel do veículo, o Auto Safe combina detecção, alerta e bloqueio automático.</p>
+
+      <!-- ===== TEXTO EDITÁVEL: Explicação técnica detalhada ===== -->
+      <p style="color:var(--text-dim);margin-top:24px;max-width:70ch">
+        O funcionamento do Auto Safe é dividido em três etapas controladas por um Arduino. Antes de ligar o carro, o motorista precisa soprar em um sensor de álcool (ex.: MQ-3) instalado próximo ao painel. Esse sensor converte a concentração de álcool no ar expirado em um sinal elétrico, que é lido pelo Arduino a cada ciclo de leitura. O microcontrolador compara esse valor com um limite de segurança definido no código do projeto (calibrado durante os testes). Se a leitura estiver dentro do limite permitido, o sistema libera a ignição normalmente. Se estiver acima do limite, o Arduino aciona três saídas ao mesmo tempo: os LEDs vermelhos, o buzzer sonoro e o relé responsável por interromper a alimentação do motor — além de ligar o pisca-alerta do veículo, sinalizando aos demais motoristas que o carro foi parado por segurança.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="num">Detecção</span>
+          <!-- ===== TEXTO EDITÁVEL: Card 1 ===== -->
+          <h3>Sensor de álcool no ar expirado</h3>
+          <p>O motorista sopra no sensor antes de partir, e o Arduino analisa o nível de álcool em segundos.</p>
+        </div>
+        <div class="card">
+          <span class="num">Alerta</span>
+          <!-- ===== TEXTO EDITÁVEL: Card 2 ===== -->
+          <h3>LEDs e buzzer imediatos</h3>
+          <p>Se o nível estiver acima do limite, os LEDs vermelhos acendem e o buzzer emite um alerta sonoro na hora.</p>
+        </div>
+        <div class="card">
+          <span class="num">Bloqueio</span>
+          <!-- ===== TEXTO EDITÁVEL: Card 3 ===== -->
+          <h3>O carro para imediatamente</h3>
+          <p>O sistema interrompe o funcionamento do veículo e liga o pisca-alerta, sinalizando a parada por segurança.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="casos">
+    <div class="wrap">
+      <h2 class="section-title">O que acontece em cada caso</h2>
+      <p class="section-sub">O Arduino compara a leitura do sensor com o limite definido no código e segue por um de dois caminhos.</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="num">Sopro sem álcool</span>
+          <h3>Ignição liberada</h3>
+          <p>A leitura fica abaixo do limite, o sistema libera a ignição e o carro liga normalmente.</p>
+        </div>
+        <div class="card">
+          <span class="num">Leitura acima do limite</span>
+          <h3>Motor bloqueado</h3>
+          <p>Os LEDs vermelhos acendem, o buzzer toca, o pisca-alerta liga e o relé interrompe a alimentação do motor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="componentes">
+    <div class="wrap">
+      <h2 class="section-title">O que cada parte faz</h2>
+      <p class="section-sub">Seis componentes trabalham juntos, e o Arduino coordena todos eles.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="num">Controle</span>
+          <h3>Arduino</h3>
+          <p>É o cérebro do sistema: lê o sinal do sensor, compara com o limite definido no código e decide se libera ou bloqueia a ignição.</p>
+        </div>
+        <div class="card">
+          <span class="num">Entrada</span>
+          <h3>Sensor de álcool (MQ-3)</h3>
+          <p>Transforma a concentração de álcool no ar expirado em um sinal elétrico, que o Arduino lê a cada ciclo de leitura.</p>
+        </div>
+        <div class="card">
+          <span class="num">Alerta visual</span>
+          <h3>LEDs vermelhos</h3>
+          <p>Acendem quando a leitura passa do limite, para que o alerta seja percebido na hora.</p>
+        </div>
+        <div class="card">
+          <span class="num">Alerta sonoro</span>
+          <h3>Buzzer</h3>
+          <p>Emite um som quando o limite é ultrapassado, avisando que o carro não vai poder sair.</p>
+        </div>
+        <div class="card">
+          <span class="num">Bloqueio</span>
+          <h3>Relé</h3>
+          <p>Funciona como uma chave controlada pelo Arduino: quando é acionado, interrompe a alimentação do motor.</p>
+        </div>
+        <div class="card">
+          <span class="num">Sinalização</span>
+          <h3>Pisca-alerta</h3>
+          <p>Liga junto com o bloqueio para avisar os outros motoristas de que o veículo foi parado por segurança.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-section">
+    <div class="marquee">
+      <!-- ===== TEXTO EDITÁVEL: Itens da faixa de rolagem infinita ===== -->
+      <div class="marquee-track" id="chipTrack">
+        <span class="chip">Sensor de álcool MQ-3</span>
+        <span class="chip">Bloqueio automático do motor</span>
+        <span class="chip">LEDs vermelhos de alerta</span>
+        <span class="chip">Buzzer sonoro</span>
+        <span class="chip">Ativação do pisca-alerta</span>
+        <span class="chip">Controlado por Arduino</span>
+        <span class="chip">Resposta em segundos</span>
+        <span class="chip">Projeto de Sistemas Embarcados</span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <!-- ===== TEXTO EDITÁVEL: Título especificações ===== -->
+      <h2 class="section-title">Especificações</h2>
+      <div class="specs">
+        <div>
+          <div class="spec-row"><span>Microcontrolador</span><span>Arduino</span></div>
+          <div class="spec-row"><span>Sensor</span><span>Sensor de álcool</span></div>
+        </div>
+        <div>
+          <div class="spec-row"><span>Sinalização</span><span>LEDs vermelhos + buzzer</span></div>
+          <div class="spec-row"><span>Ação ao detectar álcool</span><span>Bloqueia o carro + pisca-alerta</span></div>
+          <div class="spec-row"><span>Instalação</span><span>Painel do veículo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria-projeto">
+    <div class="wrap">
+      <!-- ===== TEXTO EDITÁVEL: Título da galeria do projeto ===== -->
+      <h2 class="section-title">O projeto em detalhes</h2>
+      <p class="section-sub">Conheça a ideia por trás do Auto Safe.</p>
+    </div>
+    <div class="galeria">
+      <div class="item item-texto">
+        <h2>O que é o Auto Safe</h2>
+        <p>Com a chegada de novas tecnologias, pensamos em desenvolver um projeto de Arduino que pudesse contribuir para a prevenção de acidentes causados pela combinação de álcool e direção. A partir dessa ideia, criamos um sistema que funciona como um bafômetro integrado ao carro. O dispositivo identifica a presença de álcool no ar expirado pelo motorista e, caso seja detectado um nível acima do limite definido no projeto, o carro para imediatamente. Nesse momento, os LEDs vermelhos são acionados, o buzzer emite um alerta sonoro e o pisca-alerta do carro é ligado, sinalizando que o veículo foi parado devido à detecção de álcool. Dessa forma, nosso projeto utiliza a tecnologia como uma forma de prevenção, buscando impedir que uma pessoa alcoolizada continue dirigindo e, consequentemente, ajudando a reduzir o risco de acidentes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas">
+    <div class="wrap">
+      <h2 class="section-title">Perguntas frequentes</h2>
+      <div class="faq">
+        <details>
+          <summary>O que é um sistema embarcado?</summary>
+          <p>É um pequeno computador dedicado a uma função específica dentro de um equipamento. No Auto Safe, o Arduino faz esse papel dentro do carro: cuida apenas da leitura do sensor e do controle dos alertas e do bloqueio.</p>
+        </details>
+        <details>
+          <summary>Para que serve o Arduino no projeto?</summary>
+          <p>Ele é o microcontrolador que lê o sensor de álcool e controla as saídas do sistema: os LEDs vermelhos, o buzzer, o relé e o pisca-alerta.</p>
+        </details>
+        <details>
+          <summary>Quem define o limite de álcool?</summary>
+          <p>O limite é definido no código do projeto e foi calibrado durante os testes. Se a leitura ficar dentro dele, a ignição é liberada; se passar, o sistema bloqueia o carro.</p>
+        </details>
+        <details>
+          <summary>O que acontece se o sensor ler álcool?</summary>
+          <p>O Arduino aciona ao mesmo tempo os LEDs vermelhos, o buzzer, o relé que interrompe o motor e o pisca-alerta.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta" id="final">
+    <!-- ===== TEXTO EDITÁVEL: Chamada final ===== -->
+    <h2>Tecnologia a favor da vida</h2>
+    <p>Conheça o projeto Auto Safe e como ele ajuda a prevenir acidentes causados por álcool e direção.</p>
+  </section>
+</article>
+
+</main>
+
+<footer>
+  <!-- ===== TEXTO EDITÁVEL: Rodapé ===== -->
+  © 2026 Auto Safe. Todos os direitos reservados.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
